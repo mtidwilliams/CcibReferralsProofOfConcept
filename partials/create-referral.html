@@ -37,6 +37,26 @@
             </div>
         </div>
 
+        <!-- SENTENCING INFORMATION -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">Sentencing Information</h5>
+            </div>
+            <div class="card-body">
+                <partial data-include="partials/sentencing-information.html"></partial>
+            </div>
+        </div>
+
+        <!-- SERVICING INFORMATION -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">Servicing Information</h5>
+            </div>
+            <div class="card-body">
+                <partial data-include="partials/servicing-information.html"></partial>
+            </div>
+        </div>
+
         <!-- PROPOSED RECIPIENTS -->
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
@@ -51,36 +71,6 @@
                         <p class="text-center text-muted py-3 mb-0">No recipients added yet.</p>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- SERVICING INFORMATION -->
-        <div class="card mb-3">
-            <div class="card-header">
-                <h5 class="mb-0">Servicing Information</h5>
-            </div>
-            <div class="card-body">
-                <partial data-include="partials/servicing-information.html"></partial>
-            </div>
-        </div>
-
-        <!-- SENTENCING INFORMATION -->
-        <div class="card mb-3">
-            <div class="card-header">
-                <h5 class="mb-0">Sentencing Information</h5>
-            </div>
-            <div class="card-body">
-                <partial data-include="partials/sentencing-information.html"></partial>
-            </div>
-        </div>
-
-        <!-- REFERRAL NOTES -->
-        <div class="card mb-3">
-            <div class="card-header">
-                <h5 class="mb-0">Referral Notes</h5>
-            </div>
-            <div class="card-body">
-                <textarea class="form-control" id="notes" rows="3"></textarea>
             </div>
         </div>
 
@@ -110,6 +100,50 @@
                             </tr>
                         </tbody>
                     </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- REFERRAL NOTES -->
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">Referral Notes</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive mb-3">
+                    <table class="table table-sm align-middle mb-0 table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 15%;">User</th>
+                                <th scope="col" style="width: 15%;">Date</th>
+                                <th scope="col">Comment</th>
+                            </tr>
+                        </thead>
+                        <tbody id="noteList">
+                            <tr>
+                                <td>J. Martinez</td>
+                                <td>11/18/2026, 9:42:15 AM</td>
+                                <td>Referral received. Additional documents are still pending.</td>
+                            </tr>
+                            <tr>
+                                <td>S. Nguyen</td>
+                                <td>11/20/2026, 2:07:33 PM</td>
+                                <td>Documents received. Client is interested in a program closer to family support.</td>
+                            </tr>
+                            <tr>
+                                <td>R. Thompson</td>
+                                <td>11/24/2026, 10:15:48 AM</td>
+                                <td>Confirmed sentencing date with the court. Ready to send to recipients once documents are reviewed.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <label for="newNote" class="form-label">Add a comment</label>
+                <textarea class="form-control mb-2" id="newNote" rows="2"></textarea>
+                <div class="d-flex justify-content-end">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="addNoteBtn">
+                        <i class="bi bi-chat-left-text me-1"></i> Add Comment
+                    </button>
                 </div>
             </div>
         </div>

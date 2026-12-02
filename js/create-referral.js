@@ -244,3 +244,44 @@ document.addEventListener('partials:loaded', () => {
     });
 });
 
+// Sentencing JD dropdown lists every Colorado judicial district (01–23), not just those with programs.
+document.addEventListener('partials:loaded', () => {
+    const sentencingJd = document.getElementById('SentencingJd');
+    if (!sentencingJd) return;
+
+    for (let i = 1; i <= 23; i++) {
+        const jd = String(i).padStart(2, '0');
+        sentencingJd.add(new Option(jd, jd));
+    }
+});
+
+// Referral notes: each comment is appended to the notes table with user and timestamp.
+document.addEventListener('partials:loaded', () => {
+    const noteList = document.getElementById('noteList');
+    const noteInput = document.getElementById('newNote');
+    const addNoteBtn = document.getElementById('addNoteBtn');
+    if (!noteList || !noteInput || !addNoteBtn) return;
+
+    // Placeholder until real user identity is wired up.
+    const currentUser = 'Current User';
+
+    addNoteBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const text = noteInput.value.trim();
+        if (!text) return;
+
+        document.getElementById('noNotesRow')?.remove();
+
+        const row = document.createElement('tr');
+        [currentUser, new Date().toLocaleString(), text].forEach(value => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+        noteList.appendChild(row);
+
+        noteInput.value = '';
+        noteInput.focus();
+    });
+});
+

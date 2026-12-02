@@ -13,7 +13,8 @@ document.addEventListener('partials:loaded', () => {
 
         const clientName = document.getElementById('clientName').value.trim();
         const program = document.getElementById('program').value;
-        const notes = document.getElementById('notes').value.trim();
+        const notesEl = document.getElementById('notes');
+        const notes = notesEl ? notesEl.value.trim() : '';
         if (!clientName || !program) return;
 
         emptyRow?.remove();
