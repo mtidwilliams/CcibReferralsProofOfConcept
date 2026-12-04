@@ -255,6 +255,22 @@ document.addEventListener('partials:loaded', () => {
     }
 });
 
+// Sentence details only apply to post-sentencing referrals. Disabling the hidden fieldset keeps its
+// required inputs from blocking submission and leaves its values out of the posted form.
+document.addEventListener('partials:loaded', () => {
+    const postSentencing = document.getElementById('postSentencingCheckbox');
+    const sentenceFields = document.getElementById('postSentencingFields');
+    if (!postSentencing || !sentenceFields) return;
+
+    function updateSentenceFields() {
+        sentenceFields.hidden = !postSentencing.checked;
+        sentenceFields.disabled = !postSentencing.checked;
+    }
+
+    postSentencing.addEventListener('change', updateSentenceFields);
+    updateSentenceFields();
+});
+
 // Referral notes: each comment is appended to the notes table with user and timestamp.
 document.addEventListener('partials:loaded', () => {
     const noteList = document.getElementById('noteList');
